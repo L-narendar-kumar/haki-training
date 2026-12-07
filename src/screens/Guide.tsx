@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ExerciseList } from '../components/ExercisePicker'
-import { Chip, Modal, SystemWindow } from '../components/ui'
+import { Chip, ExerciseImage, Modal, SystemWindow } from '../components/ui'
 import { PlanView } from '../components/PlanView'
 import { CATEGORY_LABEL } from '../data/exercises'
 import { addExercise, startPlannedWorkout } from '../game/engine'
@@ -70,6 +70,7 @@ export function Guide({ goTrain }: { goTrain: () => void }) {
       {open && (
         <Modal onClose={() => setOpen(null)}>
           <SystemWindow title={open.name} right={<button onClick={() => setOpen(null)} className="text-mute" aria-label="Close">✕</button>}>
+            <ExerciseImage id={open.id} name={open.name} animate className="mb-3 aspect-[3/2] w-full" />
             <div className="flex flex-wrap gap-2 text-xs">
               <span className="rounded border border-edge px-2 py-0.5">{CATEGORY_LABEL[open.category]}</span>
               <span className="rounded border border-edge px-2 py-0.5">{open.equipment}</span>

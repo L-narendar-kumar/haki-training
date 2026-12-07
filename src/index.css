@@ -104,8 +104,19 @@ input[type='number']::-webkit-outer-spin-button {
   animation: sys-in 0.28s ease-out;
 }
 
+/* two-frame exercise demo: top frame blinks on/off like a GIF */
+@keyframes demo-flip {
+  50% {
+    opacity: 0;
+  }
+}
+.demo-flip {
+  animation: demo-flip 1.6s step-end infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .anim-in {
+  .anim-in,
+  .demo-flip {
     animation: none;
   }
   .bar-fill {

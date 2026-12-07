@@ -26,6 +26,12 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+          {
+            // demo photos are cached once viewed, so they work offline without bloating the install
+            urlPattern: ({ url }) => url.pathname.includes('/exercises/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'exercise-images', expiration: { maxEntries: 80 } },
+          },
         ],
       },
       manifest: {

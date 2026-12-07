@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { CATEGORY_LABEL, EXERCISES } from '../data/exercises'
 import type { Category, Exercise } from '../types'
-import { Chip } from './ui'
+import { Chip, ExerciseImage } from './ui'
 
 /** Searchable, filterable exercise list. Used by the training log and the guide. */
 export function ExerciseList({ onPick, actionLabel }: { onPick: (e: Exercise) => void; actionLabel?: string }) {
@@ -41,7 +41,8 @@ export function ExerciseList({ onPick, actionLabel }: { onPick: (e: Exercise) =>
               className="flex w-full items-center justify-between gap-3 py-3 text-left"
               onClick={() => onPick(e)}
             >
-              <div className="min-w-0">
+              <ExerciseImage id={e.id} name={e.name} className="h-12 w-16 shrink-0" />
+              <div className="min-w-0 flex-1">
                 <div className="font-semibold">{e.name}</div>
                 <div className="truncate text-xs text-mute">
                   {CATEGORY_LABEL[e.category]} · {e.primary.join(', ')}
