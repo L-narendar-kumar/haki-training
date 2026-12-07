@@ -87,3 +87,14 @@ export function Chip({
     </button>
   )
 }
+
+/** Demo photo for an exercise (public/exercises/<id>/0.jpg, 1.jpg). `animate` loops both frames. */
+export function ExerciseImage({ id, name, animate, className = '' }: { id: string; name: string; animate?: boolean; className?: string }) {
+  const src = (f: number) => `${import.meta.env.BASE_URL}exercises/${id}/${f}.jpg`
+  return (
+    <div className={`relative overflow-hidden rounded bg-white ${className}`}>
+      <img src={src(0)} alt={`${name} demonstration`} loading="lazy" className="h-full w-full object-contain" />
+      {animate && <img src={src(1)} alt="" aria-hidden className="demo-flip absolute inset-0 h-full w-full object-contain" />}
+    </div>
+  )
+}
